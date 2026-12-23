@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>お腹が空いたら押すボタン</title>
+<meta name="description" content="お腹が空いたら押すボタン。押すたび、辛口コメントで止められます。">
+<meta name="theme-color" content="#c81f16">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="お腹すいた">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#fff6ea; --card:#ffffff; --text:#3a2e28; --muted:#8a7a6d;
+  --border:#ecdcc8; --shadow:rgba(140,90,40,.16); --chip:#f7e8d2; --accent:#c81f16;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#211d1a; --card:#2e2823; --text:#f4ead9; --muted:#b8a892;
+        --border:#4a3f34; --shadow:rgba(0,0,0,.45); --chip:#3a322a; --accent:#ff8a76}
+}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"UD Digi Kyokasho N-R","UDデジタル教科書体","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+  -webkit-text-size-adjust:100%}
+.wrap{max-width:540px;margin:0 auto;padding:20px 16px 18px}
+h1{font-size:22px;line-height:1.3;margin:2px 0 10px;text-align:center}
+.phrase{min-height:118px;display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:20px 18px;margin:12px 0 14px;border:1px solid var(--border);border-radius:20px;
+  background:var(--card);box-shadow:0 8px 24px var(--shadow);
+  font-size:clamp(22px,6vw,32px);font-weight:800;line-height:1.45}
+.phrase.pop{animation:pop .28s ease}
+@keyframes pop{0%{transform:scale(.97)}55%{transform:scale(1.02)}100%{transform:scale(1)}}
+.stage{position:relative;width:min(310px,88vw);aspect-ratio:1;margin:2px auto 6px}
+.base{position:absolute;inset:3% 0 0;border-radius:50%;
+  background:radial-gradient(circle at 34% 26%,#fdfdfd 0%,#d9dde1 52%,#a9b0b8 100%);
+  box-shadow:inset 0 3px 8px rgba(255,255,255,.55),inset 0 -14px 24px rgba(0,0,0,.28),
+             0 22px 34px rgba(0,0,0,.34),0 6px 0 rgba(0,0,0,.22)}
+.base:before{content:"";position:absolute;inset:5.5%;border-radius:50%;
+  border:2px solid rgba(0,0,0,.16);
+  box-shadow:inset 0 2px 5px rgba(255,255,255,.5),inset 0 -5px 10px rgba(0,0,0,.18)}
+.screw{position:absolute;width:13px;height:13px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#f4f4f4,#9a9a9a 55%,#555);
+  box-shadow:inset 0 -2px 3px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.4)}
+.screw:after{content:"";position:absolute;left:1.5px;right:1.5px;top:5.5px;height:2px;
+  border-radius:2px;background:rgba(0,0,0,.55);transform:rotate(38deg)}
+.s1{top:7%;left:16%}.s2{top:7%;right:16%}.s3{bottom:5%;left:16%}.s4{bottom:5%;right:16%}
+.big{position:absolute;left:11%;top:4.5%;width:78%;aspect-ratio:1;border:0;border-radius:50%;
+  cursor:pointer;color:#fff;font-family:inherit;font-size:clamp(28px,8vw,36px);font-weight:900;
+  line-height:1.25;letter-spacing:.03em;
+  text-shadow:0 2px 2px rgba(90,0,0,.65),0 -1px 1px rgba(255,255,255,.35);
+  background:radial-gradient(circle at 32% 22%,#ffb3a3 0%,#ff7a66 24%,#f04432 52%,#c81f16 78%,#941008 100%);
+  box-shadow:inset 0 5px 9px rgba(255,255,255,.65),inset 0 -16px 24px rgba(80,0,0,.5),
+             inset 10px 0 20px rgba(255,255,255,.14),inset -12px 0 22px rgba(80,0,0,.32),
+             0 7px 0 #a3160e,0 13px 0 #7c0f09,0 18px 0 #560a06,0 30px 38px rgba(0,0,0,.42);
+  transition:transform .07s ease,box-shadow .07s ease,filter .15s ease;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.big:before{content:"";position:absolute;left:15%;top:7%;width:56%;height:30%;border-radius:50%;
+  background:linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,.06));
+  transform:rotate(-18deg);pointer-events:none}
+.big:after{content:"";position:absolute;inset:6.5%;border-radius:50%;
+  border:2px solid rgba(255,255,255,.28);
+  box-shadow:inset 0 2px 6px rgba(255,255,255,.35),inset 0 -6px 10px rgba(80,0,0,.35);
+  pointer-events:none}
+.big:hover{filter:brightness(1.05)}
+.big:active{transform:translateY(13px);
+  box-shadow:inset 0 4px 8px rgba(255,255,255,.5),inset 0 -10px 18px rgba(80,0,0,.55),
+             inset 10px 0 20px rgba(255,255,255,.1),inset -12px 0 22px rgba(80,0,0,.35),
+             0 3px 0 #a3160e,0 5px 0 #7c0f09,0 7px 0 #560a06,0 14px 20px rgba(0,0,0,.4)}
+.big:focus-visible,.small:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.stats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:2px 0 12px;
+  color:var(--muted);font-size:13px}
+.stats span{padding:6px 10px;border-radius:999px;background:var(--chip)}
+.stats b{color:var(--text)}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.small{border:1px solid var(--border);border-bottom-width:4px;border-radius:999px;
+  background:var(--card);color:var(--text);padding:11px 16px;font-size:15px;font-weight:700;
+  font-family:inherit;cursor:pointer;box-shadow:0 5px 12px var(--shadow);touch-action:manipulation}
+.small:active{transform:translateY(2px);border-bottom-width:2px}
+.timer{text-align:center;min-height:24px;margin-top:10px;font-weight:800;color:var(--accent)}
+.note{text-align:center;color:var(--muted);font-size:12px;line-height:1.5;margin:12px 4px 0}
+.ver{text-align:right;color:var(--muted);font-size:11px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>お腹が空いたら押すボタン</h1>
+  <div class="stage">
+    <div class="base"><span class="screw s1"></span><span class="screw s2"></span><span class="screw s3"></span><span class="screw s4"></span></div>
+    <button class="big" id="press" type="button">お腹<br>すいた！</button>
+  </div>
+  <div class="phrase" id="phrase">本当に空腹か？まず、押してみろ。</div>
+  <div class="stats">
+    <span>今日 <b id="today">0</b> 回</span>
+    <span>水 <b id="water">0</b> 杯</span>
+    <span>10分耐えた <b id="wins">0</b> 回</span>
+  </div>
+  <div class="actions">
+    <button class="small" id="timerBtn" type="button">10分だけ耐える</button>
+    <button class="small" id="waterBtn" type="button">水を飲んだ</button>
+  </div>
+  <div class="timer" id="timer"></div>
+  <p class="note">具合が悪いときや、薬の関係で必要なときは無理せず食べてね。<br>記録はこの端末の中だけに残ります。</p>
+  <div class="ver">ver1</div>
+</div>
+<script>
+(function(){
+  var general=[
+    "耐えろ、体脂肪はまだ燃え始めてないぞ。","気のせいだ。水をコップ一杯飲め。","お前の脂肪は、何キログラムあると思ってるんだ。",
+    "冷蔵庫は逃げない。お前が逃げろ。","今食べるのは空腹じゃない。習慣だ。","10分待て。空腹の波は引く。",
+    "歯を磨け。口の中を閉店させろ。","お茶を淹れろ。手に仕事を与えろ。","明日の自分に謝る準備はできてるのか。",
+    "その一口、次の食事よりうまいのか。","腹が鳴った？生きてる証拠だ。以上。","脂肪は非常食だ。今が非常時か？",
+    "今開けるのは冷蔵庫じゃない。敗北の扉だ。","鏡を見ろ。昨日の決意がそこにいる。","お菓子は明日も売ってる。焦るな。",
+    "空腹は脂肪が泣いてる音だ。泣かせておけ。","食べたいのは本当にそれか？名前を言ってみろ。","一口で終わる自信あるのか？ないだろう。",
+    "水、水、水。話はそれからだ。","その手、冷蔵庫の取っ手から離せ。","勝ちたいのか、噛みたいのか。決めろ。",
+    "空腹に名前をつけろ。そいつは客じゃない。","今の我慢は、次の食事のうまさになる。","まだだ。体脂肪は会議中だ。",
+    "口寂しいだけだ。歯磨き粉で黙らせろ。"
+  ];
+  var night=[
+    "朝まで待て。話はそれからだ。","寝ろ。夢の中でなら食べ放題だ。","布団に入れ。台所は閉店した。",
+    "スマホを置いて目を閉じろ。空腹も寝る。","明日の朝、何を食べるか決めて寝ろ。","夜中の食欲は信用するな。朝には別人だ。",
+    "あと少しで寝る時間だ。口を休ませろ。"
+  ];
+  var day=[
+    "次の食事まで待て。時計は味方だ。","食事の時間は決まってる。勝手に前倒しするな。",
+    "まず水だ。判断はそのあとにしろ。","手が空くと口が動く。別のことをしろ。"
+  ];
+  var KEY="onaka-suita-button-state";
+  var defaults={date:"",today:0,total:0,water:0,wins:0,last:"",phrase:"",timerEnd:0};
+  var state=defaults;
+  try{
+    var raw=localStorage.getItem(KEY);
+    if(raw) state=Object.assign({},defaults,JSON.parse(raw));
+  }catch(e){}
+  var els={phrase:document.getElementById("phrase"),today:document.getElementById("today"),
+    water:document.getElementById("water"),wins:document.getElementById("wins"),
+    timer:document.getElementById("timer"),timerBtn:document.getElementById("timerBtn")};
+  function todayKey(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  function pool(){var h=new Date().getHours();return general.concat((h>=21||h<5)?night:day);}
+  function pick(){var p=pool(),next=p[Math.floor(Math.random()*p.length)],guard=0;
+    while(next===state.last&&guard<20){next=p[Math.floor(Math.random()*p.length)];guard++;}return next;}
+  function show(text){state.phrase=text;state.last=text;els.phrase.textContent=text;
+    els.phrase.classList.remove("pop");void els.phrase.offsetWidth;els.phrase.classList.add("pop");}
+  function renderTimer(){
+    if(!state.timerEnd){els.timer.textContent="";els.timerBtn.textContent="10分だけ耐える";return;}
+    var left=state.timerEnd-Date.now();
+    if(left<=0){state.timerEnd=0;state.wins=(state.wins||0)+1;
+      show("10分耐えた。まだいけるな？");save();render();return;}
+    var sec=Math.ceil(left/1000),m=Math.floor(sec/60),s=sec%60;
+    els.timer.textContent="耐久中 あと "+m+"分"+(s<10?"0":"")+s+"秒";
+    els.timerBtn.textContent="タイマーをやめる";
+  }
+  function render(){els.today.textContent=state.today||0;els.water.textContent=state.water||0;
+    els.wins.textContent=state.wins||0;if(state.phrase)els.phrase.textContent=state.phrase;renderTimer();}
+  if(state.date!==todayKey()){state.date=todayKey();state.today=0;state.water=0;save();}
+  render();
+  document.getElementById("press").addEventListener("click",function(){
+    if(state.date!==todayKey()){state.date=todayKey();state.today=0;state.water=0;}
+    state.today=(state.today||0)+1;state.total=(state.total||0)+1;
+    if(state.today===5){show("5回押したな。まだ食べてない。えらいぞ。");}
+    else if(state.today===10){show("10回目だ。もう水を飲んで寝る準備をしろ。");}
+    else if(state.today===20){show("20回目だ。布団の中なら、そのまま目を閉じろ。");}
+    else if(state.today===30){show("30回押すなら、水を飲んで目を閉じろ。");}
+    else if(state.today===50){show("50回…教官も驚いてる。あと少し耐えろ。");}
+    else{show(pick());}
+    save();render();
+  });
+  document.getElementById("waterBtn").addEventListener("click",function(){
+    if(state.date!==todayKey()){state.date=todayKey();state.today=0;state.water=0;}
+    state.water=(state.water||0)+1;
+    show(state.water===1?"よし。まず水だ。それでいい。":"水 "+state.water+" 杯目。腹も少し黙っただろう。");
+    save();render();
+  });
+  els.timerBtn.addEventListener("click",function(){
+    if(state.timerEnd){state.timerEnd=0;show("タイマーは止めた。だが、食べる許可は出してないぞ。");}
+    else{state.timerEnd=Date.now()+10*60*1000;show("10分だ。10分だけ耐えろ。話はそれからだ。");}
+    save();render();
+  });
+  setInterval(renderTimer,500);
+  if("serviceWorker" in navigator){
+    window.addEventListener("load",function(){
+      navigator.serviceWorker.register("sw.js").catch(function(){});
+    });
+  }
+})();
+</script>
+</body>
+</html>
